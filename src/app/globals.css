@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #f7f4f2;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #5e5757;
+  --line: #111111;
+  --accent: #c1121f;
+  --on-accent: #ffffff;
+  --accent-soft: #fde8e8;
+  --warn: #c1121f;
+  --on-warn: #ffffff;
+  --warn-soft: #fde8e8;
+  --gold: #c1121f;
+  --shadow: none;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #070707;
+  --surface: #101010;
+  --ink: #f6f3f1;
+  --muted: #c4b8b8;
+  --line: #ff3b30;
+  --accent: #ff3b30;
+  --on-accent: #140000;
+  --accent-soft: #2a1010;
+  --warn: #ff6b63;
+  --on-warn: #1a0505;
+  --warn-soft: #2a1010;
+  --gold: #ff3b30;
+  --shadow: none;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-app), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-app), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-on-warn: var(--on-warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-gold: var(--gold);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(#c1121f, #c1121f) top / 100% 4px no-repeat,
+    var(--background);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: #c1121f;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #c1121f;
+  outline-offset: 2px;
+}
+
+.prose-desk p {
+  margin: 0.9rem 0 0;
+  line-height: 1.7;
+}
+
+.prose-desk h2 {
+  margin: 1.8rem 0 0;
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  border-top: 3px solid #c1121f;
+  padding-top: 0.6rem;
+}
+
+.prose-desk ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.prose-desk li {
+  margin-top: 0.35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
