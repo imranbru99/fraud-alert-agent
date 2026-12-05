@@ -4,6 +4,15 @@ Hold Card is a personal desk for a bank alert you already received. You record t
 
 It does not call the bank, freeze a card, or file a dispute. It does not store a full card number. It does not explain how to commit fraud, take a card, or bypass a bank.
 
+Website: https://imrandev.bd
+
+## Features
+
+- **Write the alert you already have.** Merchant, amount in cents, channel, bank name, a card nickname, and the reference the bank printed. Last four digits are optional. A full card number is refused.
+- **ALERT_OPEN writes three rows.** Saving an alert queues a job named ALERT_OPEN. When checklistEnabled is on, that job creates Called the bank, Card frozen, and Dispute opened. It does not perform those steps.
+- **Mark what you finished with the bank.** Each row is a checkbox you control. When all three are done, the alert status becomes closed and an in-app note is written if notices are on.
+- **Export the log.** CSV downloads cover alerts, checklist rows, and people. Formula-looking cells are prefixed so a spreadsheet does not treat them as commands.
+
 ## Stack
 
 Next.js 15 App Router, TypeScript, Tailwind CSS, ESLint, Prisma with SQLite, bcryptjs passwords, and jose session cookies (`httpOnly`, `SameSite=Lax`). Permissions live in the database. Middleware checks the session cookie. Pages and server actions load the current role permissions from SQLite before they change anything.
